@@ -39,3 +39,4 @@ We will integrate both parts of the project into a presentation. We will also re
 #### Sources
 
 https://docs.openspaceproject.com/latest/profiles/index.html
+https://docs.openspaceproject.com/latest/contribute/development/structure/index.html
