@@ -16,7 +16,7 @@ Sub-objective 2: For the second objective we would like to use the InfoVis space
 
 ## Data
 
-We will be using data from https://celestrak.org/NORAD/elements/ and space-track.org. Specifically, we will be using two-line element datasets (TLE), a data encoding of orbital elements around the earth for a given point in time. 
+We will be using data from https://celestrak.org/NORAD/elements/ and space-track.org. Specifically, we will be using two-line element datasets (TLE), a data encoding of orbital elements around the earth for a given point in time. All TLE data was gathered on March 2nd, 2026 at 3:50 MST.
 
 ## Project Schedule
 
