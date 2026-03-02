@@ -35,3 +35,7 @@ We will move to the InfoVis portion of this project. We will extract some key or
 ### April 2nd-16th
 
 We will integrate both parts of the project into a presentation. We will also review our visualizations for readability and consistency to ensure the final project delivers both technical and broader insight.
+
+#### Sources
+
+https://docs.openspaceproject.com/latest/profiles/index.html
