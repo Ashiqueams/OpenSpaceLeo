@@ -18,3 +18,20 @@ Sub-objective 2: For the second objective we would like to use the InfoVis space
 
 We will be using data from https://celestrak.org/NORAD/elements/ and space-track.org. Specifically, we will be using two-line element datasets (TLE), a data encoding of orbital elements around the earth for a given point in time. 
 
+## Project Schedule
+
+### February 24th through March 6th
+
+We plan to clean the TLE datasets for the major satellite groups and debris related categories. 
+
+### March 16th-23rd
+
+We will be converting the data to make it compatible with OpenSpace. We would like to load and visualize each dataset correctly before combining them into one. We will also decide on a color scheme and visual encoding for each subgroup. 
+
+### March 23rd to April 2nd
+
+We will move to the InfoVis portion of this project. We will extract some key orbital attributes and build plots that help us to compare the subgroups. 
+
+### April 2nd-16th
+
+We will integrate both parts of the project into a presentation. We will also review our visualizations for readability and consistency to ensure the final project delivers both technical and broader insight.
