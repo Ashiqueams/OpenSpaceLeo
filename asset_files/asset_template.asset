@@ -1,0 +1,39 @@
+local transforms = asset.require("scene/solarsystem/planets/earth/transforms")
+
+local tlePath = assert.resource("mysats.tle")
+
+local MySats = {
+    Identifier = "MySats_Custom",
+    Parent = transforms.EarthInertial.Identifier,
+
+    -- See more at: https://docs.openspaceproject.com/latest/reference/asset-components/Renderable/RenderableOrbitalKepler.html
+    Renderable = {
+        Type = "RenderableOrbitalKepler",
+        Path = tlePath,
+        Format = "TLE",
+        Color = {0.2, 0.8, 1.0},
+        SegmentQuality = 3,
+        TrailFade = 20,
+        PointSizeExponent = 5.0,
+        RenderBinMode = "PostDeferredTransparent",
+    },
+
+    Tag = {"earth_satellites"},
+
+    GUI = {
+        Name = "MySats (custom)",
+        Path = "/Solar System/Planents/Earth/Satellites",
+        Focusable = false,
+        Description = [[Satellites loaded from a local TLE file.]]
+    }
+}
+
+asset.onInitialize(function()
+    openspace.addSceneGraphNode(MySats)
+end)
+
+asset.onDeinitialize(function()
+    openspace.removeScenceGraphNode(MySats)
+end)
+
+asset.export(MySats)
