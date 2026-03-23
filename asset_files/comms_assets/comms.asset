@@ -7,7 +7,7 @@ local ActiveGeoSynchronousPath = asset.resource({
   Identifier = "ActiveGeoSynchronous",
   Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=geo&FORMAT=tle",
   Filename = "ActiveGeoSynchronous.txt",
-  SecondsUntilResync = openspace.time.secondsPerDay()
+  SecondsUntilResync = openspace.time.secondsPerDay() -- Refresh data once per day
 })
 
 local AmateurRadioPath = asset.resource({
