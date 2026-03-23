@@ -1,141 +1,86 @@
 local transforms = asset.require("scene/solarsystem/planets/earth/transforms")
+local Colors = asset.require("custom/satellite_colors").Colors
 
-local CubeSatsPath = asset.resource("CubeSats.tle")
-local MiscellaneousMilitaryPath = asset.resource("Miscellaneous Military.tle")
-local OtherSatellitesPath = asset.resource("Other Satellites.tle")
-local RadarCalibrationPath = asset.resource("Radar Calibration.tle")
+local CubeSatsPath = asset.resource({
+  Name = "CubeSats",
+  Type = "UrlSynchronization",
+  Identifier = "CubeSats",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=cubesat&FORMAT=tle",
+  Filename = "CubeSats.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay() -- Refresh data once per day
+})
+
+local MiscellaneousMilitaryPath = asset.resource({
+  Name = "MiscellaneousMilitary",
+  Type = "UrlSynchronization",
+  Identifier = "MiscellaneousMilitary",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=military&FORMAT=tle",
+  Filename = "MiscellaneousMilitary.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local OtherSatellitesPath = asset.resource({
+  Name = "OtherSatellites",
+  Type = "UrlSynchronization",
+  Identifier = "OtherSatellites",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=other&FORMAT=tle",
+  Filename = "OtherSatellites.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local RadarCalibrationPath = asset.resource({
+  Name = "RadarCalibration",
+  Type = "UrlSynchronization",
+  Identifier = "RadarCalibration",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=radar&FORMAT=tle",
+  Filename = "RadarCalibration.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
 
 -- See more at: https://docs.openspaceproject.com/latest/reference/asset-components/Renderable/RenderableOrbitalKepler.html
-local CubeSats = {
-    Identifier = "CubeSats",
+local function makeSatellite(name, path, color)
+  return {
+    Identifier = name,
     Parent = transforms.EarthInertial.Identifier,
-
     Renderable = {
-        Type = "RenderableOrbitalKepler",
-        Path = CubeSatsPath,
-        Format = "TLE",
-        Color = {1.0, 0.0, 0.0},
-        SegmentQuality = 3,
-        TrailFade = 20,
-        PointSizeExponent = 5.0,
-        RenderBinMode = "PostDeferredTransparent",
+      Type = "RenderableOrbitalKepler",
+      Path = path .. name .. ".txt",
+      Format = "TLE",
+      SegmentQuality = 3,
+      Color = color,
+      TrailFade = 20,
+      PointSizeExponent = 5.0,
+      RenderBinMode = "PostDeferredTransparent"
     },
-
-    Tag = {"earth_satellites"},
-
+    Tag = { "earth_satellites" },
     GUI = {
-        Name = "CubeSats",
-        Path = "/Solar System/Planets/Earth/Satellites/misc",
-        Focusable = false,
+      Name = name,
+      Path = "/Solar System/Planets/Earth/Satellites/comms",
+      Focusable = false
     }
-}
+  }
+end
 
-local MiscellaneousMilitary = {
-    Identifier = "MiscellaneousMilitary",
-    Parent = transforms.EarthInertial.Identifier,
+local CubeSats = makeSatellite("CubeSats", CubeSatsPath, Colors.ruby)
+local MiscellaneousMilitary = makeSatellite("MiscellaneousMilitary", MiscellaneousMilitaryPath, Colors.amber)
+local OtherSatellites = makeSatellite("OtherSatellites", OtherSatellitesPath, Colors.ice)
+local RadarCalibration = makeSatellite("RadarCalibration", RadarCalibrationPath, Colors.neonGreen)
 
-    Renderable = {
-        Type = "RenderableOrbitalKepler",
-        Path = MiscellaneousMilitaryPath,
-        Format = "TLE",
-        Color = {1.0, 0.6, 0.0},
-        SegmentQuality = 3,
-        TrailFade = 20,
-        PointSizeExponent = 5.0,
-        RenderBinMode = "PostDeferredTransparent",
-    },
-
-    Tag = {"earth_satellites"},
-
-    GUI = {
-        Name = "MiscellaneousMilitary",
-        Path = "/Solar System/Planets/Earth/Satellites/misc",
-        Focusable = false,
-    }
-}
-
-local OtherSatellites = {
-    Identifier = "OtherSatellites",
-    Parent = transforms.EarthInertial.Identifier,
-
-    Renderable = {
-        Type = "RenderableOrbitalKepler",
-        Path = OtherSatellitesPath,
-        Format = "TLE",
-        Color = {0.5, 1, 0.0},
-        SegmentQuality = 3,
-        TrailFade = 20,
-        PointSizeExponent = 5.0,
-        RenderBinMode = "PostDeferredTransparent",
-    },
-
-    Tag = {"earth_satellites"},
-
-    GUI = {
-        Name = "OtherSatellites",
-        Path = "/Solar System/Planets/Earth/Satellites/misc",
-        Focusable = false,
-    }
-}
-
-local RadarCalibration = {
-    Identifier = "RadarCalibration",
-    Parent = transforms.EarthInertial.Identifier,
-
-    Renderable = {
-        Type = "RenderableOrbitalKepler",
-        Path = RadarCalibrationPath,
-        Format = "TLE",
-        Color = {0.1, 0.8, 0.3},
-        SegmentQuality = 3,
-        TrailFade = 20,
-        PointSizeExponent = 5.0,
-        RenderBinMode = "PostDeferredTransparent",
-    },
-
-    Tag = {"earth_satellites"},
-
-    GUI = {
-        Name = "RadarCalibration",
-        Path = "/Solar System/Planets/Earth/Satellites/misc",
-        Focusable = false,
-    }
-}
-
--- Init
+-- Initialize
 asset.onInitialize(function()
-    openspace.addSceneGraphNode(CubeSats)
+  openspace.addSceneGraphNode(CubeSats)
+  openspace.addSceneGraphNode(MiscellaneousMilitary)
+  openspace.addSceneGraphNode(OtherSatellites)
+  openspace.addSceneGraphNode(RadarCalibration)
 end)
 
-asset.onInitialize(function()
-    openspace.addSceneGraphNode(MiscellaneousMilitary)
-end)
-
-asset.onInitialize(function()
-    openspace.addSceneGraphNode(OtherSatellites)
-end)
-
-asset.onInitialize(function()
-    openspace.addSceneGraphNode(RadarCalibration)
-end)
-
--- Deinit
+-- Deinitialize
 asset.onDeinitialize(function()
-    openspace.removeScenceGraphNode(CubeSats)
+  openspace.removeSceneGraphNode(CubeSats)
+  openspace.removeSceneGraphNode(MiscellaneousMilitary)
+  openspace.removeSceneGraphNode(OtherSatellites)
+  openspace.removeSceneGraphNode(RadarCalibration)
 end)
-
-asset.onDeinitialize(function()
-    openspace.removeScenceGraphNode(MiscellaneousMilitary)
-end)
-
-asset.onDeinitialize(function()
-    openspace.removeScenceGraphNode(OtherSatellites)
-end)
-
-asset.onDeinitialize(function()
-    openspace.removeScenceGraphNode(RadarCalibration)
-end)
-
 
 asset.export(CubeSats)
 asset.export(MiscellaneousMilitary)
