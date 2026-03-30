@@ -1,0 +1,86 @@
+local transforms = asset.require("scene/solarsystem/planets/earth/transforms")
+local Colors = asset.require("custom/satellite_colors").Colors
+
+local path_Education = asset.resource({
+    Name = "Education",
+    Type = "UrlSynchronization",
+    Identifier = "Education",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=education&FORMAT=tle",
+    Filename = "Education.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local path_Engineering = asset.resource({
+    Name = "Engineering",
+    Type = "UrlSynchronization",
+    Identifier = "Engineering",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=engineering&FORMAT=tle",
+    Filename = "Engineering.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local path_Geodetic = asset.resource({
+    Name = "Geodetic",
+    Type = "UrlSynchronization",
+    Identifier = "Geodetic",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=geodetic&FORMAT=tle",
+    Filename = "Geodetic.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local path_SpaceEarthScience = asset.resource({
+    Name = "SpaceEarthScience",
+    Type = "UrlSynchronization",
+    Identifier = "SpaceEarthScience",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=science&FORMAT=tle",
+    Filename = "Space & Earth Science.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local function makeSatellite(name, path, color)
+    return {
+        Identifier = name .. "_Custom",
+        Parent = transforms.EarthInertial.Identifier,
+        Renderable = {
+            Type = "RenderableOrbitalKepler",
+            Path = path,
+            Format = "TLE",
+            Color = color,
+            SegmentQuality = 3,
+            TrailFade = 20,
+            PointSizeExponent = 5.0,
+            RenderBinMode = "PostDeferredTransparent",
+        },
+        Tag = {"earth_satellites", "scientific_satellites"},
+        GUI = {
+            Name = name .. " (custom)",
+            Path = "/Solar System/Planets/Earth/Scientific Satellites",
+            Focusable = false,
+            Description = [[Scientific satellites synchronized from CelesTrak.]]
+        }
+    }
+end
+
+local sat_Education = makeSatellite("EducationSat", path_Education, Colors.blue)
+local sat_Engineering = makeSatellite("EngineeringSat", path_Engineering, Colors.orange)
+local sat_Geodetic = makeSatellite("GeodeticSat", path_Geodetic, Colors.magenta)
+local sat_Science = makeSatellite("SpaceEarthScienceSat", path_SpaceEarthScience, Colors.cyan)
+
+asset.onInitialize(function()
+    openspace.addSceneGraphNode(sat_Education)
+    openspace.addSceneGraphNode(sat_Engineering)
+    openspace.addSceneGraphNode(sat_Geodetic)
+    openspace.addSceneGraphNode(sat_Science)
+end)
+
+asset.onDeinitialize(function()
+    openspace.removeSceneGraphNode(sat_Education)
+    openspace.removeSceneGraphNode(sat_Engineering)
+    openspace.removeSceneGraphNode(sat_Geodetic)
+    openspace.removeSceneGraphNode(sat_Science)
+end)
+
+asset.export(sat_Education)
+asset.export(sat_Engineering)
+asset.export(sat_Geodetic)
+asset.export(sat_Science)
