@@ -6,10 +6,9 @@ import pandas as pd
 """
 Used to help: 
 https://www.youtube.com/watch?v=NyS4l8RGFjk
-https://www.geeksforgeeks.org/python/how-to-drop-one-or-multiple-columns-in-pandas-dataframe/
-https://docs.python.org/3/library/__main__.html
-https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop.html
-https://pandas.pydata.org/pandas-docs/stable/user_guide/merging.html
+https://www.geeksforgeeks.org
+https://docs.python.org
+https://pandas.pydata.org/docs
 """
 
 def load_csv_group(group: str):
@@ -42,7 +41,7 @@ def pop_column_drop_list(df):
   return drop_list
 
 def load_all_groups():
-    groups = ['comms', 'misc','nav','scientific','special_interest','weather_earth_resources']
+    groups = ['comms', 'misc','nav','scientific','special_interest','weather_earth_resource']
     group_dfs = []
     for group in groups:
         df = load_csv_group(group)
@@ -51,5 +50,8 @@ def load_all_groups():
     return group_dfs
 
 if __name__ == '__main__':
-
+    #load the 5 groups
     df_list = load_all_groups()
+    print("all data loaded")
+
+    print("closing")
