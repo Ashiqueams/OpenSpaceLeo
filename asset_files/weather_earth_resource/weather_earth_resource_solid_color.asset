@@ -1,0 +1,137 @@
+local transforms = asset.require("scene/solarsystem/planets/earth/transforms")
+local Colors = asset.require("custom/satellite_colors").Colors
+
+local WeatherPath = asset.resource({
+  Name = "Weather",
+  Type = "UrlSynchronization",
+  Identifier = "Weather",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=weather&FORMAT=tle",
+  Filename = "Weather.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local EarthResourcesPath = asset.resource({
+  Name = "EarthResources",
+  Type = "UrlSynchronization",
+  Identifier = "EarthResources",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=resource&FORMAT=tle",
+  Filename = "EarthResources.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local SearchAndRescueSARSATPath = asset.resource({
+  Name = "SearchAndRescueSARSAT",
+  Type = "UrlSynchronization",
+  Identifier = "SearchAndRescueSARSAT",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=sarsat&FORMAT=tle",
+  Filename = "SearchAndRescueSARSAT.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local DisasterMonitoringPath = asset.resource({
+  Name = "DisasterMonitoring",
+  Type = "UrlSynchronization",
+  Identifier = "DisasterMonitoring",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=dmc&FORMAT=tle",
+  Filename = "DisasterMonitoring.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local TrackingAndDataRelaySatelliteSystemTDRSSPath = asset.resource({
+  Name = "TrackingAndDataRelaySatelliteSystemTDRSS",
+  Type = "UrlSynchronization",
+  Identifier = "TrackingAndDataRelaySatelliteSystemTDRSS",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=tdrss&FORMAT=tle",
+  Filename = "TrackingAndDataRelaySatelliteSystemTDRSS.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local ARGOSDataCollectionSystemPath = asset.resource({
+  Name = "ARGOSDataCollectionSystem",
+  Type = "UrlSynchronization",
+  Identifier = "ARGOSDataCollectionSystem",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=argos&FORMAT=tle",
+  Filename = "ARGOSDataCollectionSystem.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local PlanetPath = asset.resource({
+  Name = "Planet",
+  Type = "UrlSynchronization",
+  Identifier = "Planet",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=planet&FORMAT=tle",
+  Filename = "Planet.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local SpirePath = asset.resource({
+  Name = "Spire",
+  Type = "UrlSynchronization",
+  Identifier = "Spire",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=spire&FORMAT=tle",
+  Filename = "Spire.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local function makeSatellite(name, path, color)
+  return {
+    Identifier = name,
+    Parent = transforms.EarthInertial.Identifier,
+    Renderable = {
+      Type = "RenderableOrbitalKepler",
+      Path = path .. name .. ".txt",
+      Format = "TLE",
+      SegmentQuality = 3,
+      Color = color,
+      TrailFade = 20,
+      PointSizeExponent = 5.0,
+      RenderBinMode = "PostDeferredTransparent"
+    },
+    Tag = { "earth_satellites" },
+    GUI = {
+      Name = name,
+      Path = "/Solar System/Planets/Earth/Satellites/weather_earth_resource",
+      Focusable = false
+    }
+  }
+end
+
+local Weather = makeSatellite("Weather", WeatherPath, Colors.cyan)
+local EarthResources = makeSatellite("EarthResources", EarthResourcesPath, Colors.cyan)
+local SearchAndRescueSARSAT = makeSatellite("SearchAndRescueSARSAT", SearchAndRescueSARSATPath, Colors.cyan)
+local DisasterMonitoring = makeSatellite("DisasterMonitoring", DisasterMonitoringPath, Colors.cyan)
+local TrackingAndDataRelaySatelliteSystemTDRSS = makeSatellite("TrackingAndDataRelaySatelliteSystemTDRSS", TrackingAndDataRelaySatelliteSystemTDRSSPath, Colors.cyan)
+local ARGOSDataCollectionSystem = makeSatellite("ARGOSDataCollectionSystem", ARGOSDataCollectionSystemPath, Colors.cyan)
+local Planet = makeSatellite("Planet", PlanetPath, Colors.cyan)
+local Spire = makeSatellite("Spire", SpirePath, Colors.cyan)
+
+asset.onInitialize(function()
+  openspace.addSceneGraphNode(Weather)
+  openspace.addSceneGraphNode(EarthResources)
+  openspace.addSceneGraphNode(SearchAndRescueSARSAT)
+  openspace.addSceneGraphNode(DisasterMonitoring)
+  openspace.addSceneGraphNode(TrackingAndDataRelaySatelliteSystemTDRSS)
+  openspace.addSceneGraphNode(ARGOSDataCollectionSystem)
+  openspace.addSceneGraphNode(Planet)
+  openspace.addSceneGraphNode(Spire)
+end)
+
+asset.onDeinitialize(function()
+  openspace.removeSceneGraphNode(Weather)
+  openspace.removeSceneGraphNode(EarthResources)
+  openspace.removeSceneGraphNode(SearchAndRescueSARSAT)
+  openspace.removeSceneGraphNode(DisasterMonitoring)
+  openspace.removeSceneGraphNode(TrackingAndDataRelaySatelliteSystemTDRSS)
+  openspace.removeSceneGraphNode(ARGOSDataCollectionSystem)
+  openspace.removeSceneGraphNode(Planet)
+  openspace.removeSceneGraphNode(Spire)
+end)
+
+asset.export(Weather)
+asset.export(EarthResources)
+asset.export(SearchAndRescueSARSAT)
+asset.export(DisasterMonitoring)
+asset.export(TrackingAndDataRelaySatelliteSystemTDRSS)
+asset.export(ARGOSDataCollectionSystem)
+asset.export(Planet)
+asset.export(Spire)
