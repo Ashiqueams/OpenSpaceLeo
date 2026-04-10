@@ -99,7 +99,7 @@ local function makeSatellite(name, path, color)
         Tag = {"earth_satellites"},
         GUI = {
             Name = name .. " (custom)",
-            Path = "/Solar System/Planets/Earth/Satellites",
+            Path = "/Solar System/Planets/Earth/Satellites/special_interests",
             Focusable = false,
             Description = [[Satellites synchronized from CelesTrak.]]
         }
