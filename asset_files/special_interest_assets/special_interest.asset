@@ -88,7 +88,7 @@ local function makeSatellite(name, path, color)
         Parent = transforms.EarthInertial.Identifier,
         Renderable = {
             Type = "RenderableOrbitalKepler",
-            Path = path,
+            Path = path .. name .. ".txt",
             Format = "TLE",
             Color = color,
             SegmentQuality = 3,
@@ -98,23 +98,23 @@ local function makeSatellite(name, path, color)
         },
         Tag = {"earth_satellites"},
         GUI = {
-            Name = name .. " (custom)",
-            Path = "/Solar System/Planets/Earth/Satellites/special_interests",
+            Name = name,
+            Path = "/Solar System/Planets/Earth/Satellites/custom/special_interest",
             Focusable = false,
             Description = [[Satellites synchronized from CelesTrak.]]
         }
     }
 end
 
-local sat_100Brightest = makeSatellite("100BrightestSat", path_100Brightest, Colors.ice)
-local sat_activeSat = makeSatellite("activeSat", path_activeSat, Colors.neonGreen)
-local sat_AnalystSat = makeSatellite("AnalystSat", path_AnalystSat, Colors.amber)
+local sat_100Brightest = makeSatellite("100Brightest", path_100Brightest, Colors.ice)
+local sat_activeSat = makeSatellite("active", path_activeSat, Colors.neonGreen)
+local sat_AnalystSat = makeSatellite("Analyst", path_AnalystSat, Colors.amber)
 local sat_ChineseASAT = makeSatellite("ChineseASAT", path_ChineseASAT, Colors.ruby)
 local sat_COSMOS2251 = makeSatellite("COSMOS2251", path_COSMOS2251, Colors.orange)
 local sat_IRIDIUM33 = makeSatellite("IRIDIUM33", path_IRIDIUM33, Colors.orange)
-local sat_last30Days = makeSatellite("last30DaysSat", path_last30DaysSat, Colors.white)
+local sat_last30Days = makeSatellite("last30Days", path_last30DaysSat, Colors.white)
 local sat_RussianASAT = makeSatellite("RussianASAT", path_RussianASAT, Colors.ruby)
-local sat_SpaceStations = makeSatellite("SpaceStationsSat", path_SpaceStations, Colors.cyan)
+local sat_SpaceStations = makeSatellite("SpaceStations", path_SpaceStations, Colors.cyan)
 
 asset.onInitialize(function()
     openspace.addSceneGraphNode(sat_100Brightest)

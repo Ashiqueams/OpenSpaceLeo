@@ -55,7 +55,7 @@ local function makeSatellite(name, path, color)
     Tag = { "earth_satellites" },
     GUI = {
       Name = name,
-      Path = "/Solar System/Planets/Earth/Satellites/misc",
+      Path = "/Solar System/Planets/Earth/Satellites/custom/misc",
       Focusable = false
     }
   }
