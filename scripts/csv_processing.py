@@ -55,5 +55,5 @@ def convert_to_csv_files(list, groups):
 if __name__ == '__main__':
     #load the 5 groups
     df_list = load_all_groups()
-    # groups = ['comms', 'misc', 'nav', 'scientific', 'special_interest', 'weather_earth_resource']
-    # convert_to_csv_files(df_list, groups)
+    groups = ['comms', 'misc', 'nav', 'scientific', 'special_interest', 'weather_earth_resource']
+    convert_to_csv_files(df_list, groups)
