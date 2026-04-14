@@ -1,0 +1,283 @@
+local transforms = asset.require("scene/solarsystem/planets/earth/transforms")
+local Colors = asset.require("custom/satellite_colors").Colors
+
+local ActiveGeoSynchronousPath = asset.resource({
+  Name = "ActiveGeoSynchronous",
+  Type = "UrlSynchronization",
+  Identifier = "ActiveGeoSynchronous",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=geo&FORMAT=tle",
+  Filename = "ActiveGeoSynchronous.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay() -- Refresh data once per day
+})
+
+local AmateurRadioPath = asset.resource({
+  Name = "AmateurRadio",
+  Type = "UrlSynchronization",
+  Identifier = "AmateurRadio",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=amateur&FORMAT=tle",
+  Filename = "AmateurRadio.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local EutelsatPath = asset.resource({
+  Name = "Eutelsat",
+  Type = "UrlSynchronization",
+  Identifier = "Eutelsat",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=eutelsat&FORMAT=tle",
+  Filename = "Eutelsat.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local ExperimentalCommPath = asset.resource({
+  Name = "ExperimentalComm",
+  Type = "UrlSynchronization",
+  Identifier = "ExperimentalComm",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=x-comm&FORMAT=tle",
+  Filename = "ExperimentalComm.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local GEOProtectedZonePlusPath = asset.resource({
+  Name = "GEOProtectedZonePlus",
+  Type = "UrlSynchronization",
+  Identifier = "GEOProtectedZonePlus",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?SPECIAL=gpz-plus&FORMAT=tle",
+  Filename = "GEOProtectedZonePlus.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local GEOProtectedZonePath = asset.resource({
+  Name = "GEOProtectedZone",
+  Type = "UrlSynchronization",
+  Identifier = "GEOProtectedZone",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?SPECIAL=gpz&FORMAT=tle",
+  Filename = "GEOProtectedZone.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local GlobalstarPath = asset.resource({
+  Name = "Globalstar",
+  Type = "UrlSynchronization",
+  Identifier = "Globalstar",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=globalstar&FORMAT=tle",
+  Filename = "Globalstar.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local HulianwangDiguiPath = asset.resource({
+  Name = "HulianwangDigui",
+  Type = "UrlSynchronization",
+  Identifier = "HulianwangDigui",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=hulianwang&FORMAT=tle",
+  Filename = "HulianwangDigui.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local IntelsatPath = asset.resource({
+  Name = "Intelsat",
+  Type = "UrlSynchronization",
+  Identifier = "Intelsat",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=intelsat&FORMAT=tle",
+  Filename = "Intelsat.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local IridiumNEXTPath = asset.resource({
+  Name = "IridiumNEXT",
+  Type = "UrlSynchronization",
+  Identifier = "IridiumNEXT",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=iridium-NEXT&FORMAT=tle",
+  Filename = "IridiumNEXT.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local KuiperPath = asset.resource({
+  Name = "Kuiper",
+  Type = "UrlSynchronization",
+  Identifier = "Kuiper",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=kuiper&FORMAT=tle",
+  Filename = "Kuiper.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local OneWebPath = asset.resource({
+  Name = "OneWeb",
+  Type = "UrlSynchronization",
+  Identifier = "OneWeb",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=oneweb&FORMAT=tle",
+  Filename = "OneWeb.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local OrbcommPath = asset.resource({
+  Name = "Orbcomm",
+  Type = "UrlSynchronization",
+  Identifier = "Orbcomm",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=orbcomm&FORMAT=tle",
+  Filename = "Orbcomm.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local OtherCommPath = asset.resource({
+  Name = "OtherComm",
+  Type = "UrlSynchronization",
+  Identifier = "OtherComm",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=other-comm&FORMAT=tle",
+  Filename = "OtherComm.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local QianfanPath = asset.resource({
+  Name = "Qianfan",
+  Type = "UrlSynchronization",
+  Identifier = "Qianfan",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=qianfan&FORMAT=tle",
+  Filename = "Qianfan.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local SatNOGSPath = asset.resource({
+  Name = "SatNOGS",
+  Type = "UrlSynchronization",
+  Identifier = "SatNOGS",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=satnogs&FORMAT=tle",
+  Filename = "SatNOGS.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local SESPath = asset.resource({
+  Name = "SES",
+  Type = "UrlSynchronization",
+  Identifier = "SES",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=ses&FORMAT=tle",
+  Filename = "SES.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local StarlinkPath = asset.resource({
+  Name = "Starlink",
+  Type = "UrlSynchronization",
+  Identifier = "Starlink",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=starlink&FORMAT=tle",
+  Filename = "Starlink.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local TelesatPath = asset.resource({
+  Name = "Telesat",
+  Type = "UrlSynchronization",
+  Identifier = "Telesat",
+  Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=telesat&FORMAT=tle",
+  Filename = "Telesat.txt",
+  SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local function makeSatellite(name, path, color)
+  return {
+    Identifier = name,
+    Parent = transforms.EarthInertial.Identifier,
+    Renderable = {
+      Type = "RenderableOrbitalKepler",
+      Path = path .. name .. ".txt",
+      Format = "TLE",
+      SegmentQuality = 3,
+      Color = color,
+      TrailFade = 20,
+      PointSizeExponent = 5.0,
+      RenderBinMode = "PostDeferredTransparent"
+    },
+    Tag = { "earth_satellites" },
+    GUI = {
+      Name = name,
+      Path = "/Solar System/Planets/Earth/Satellites/custom/comms",
+      Focusable = false
+    }
+  }
+end
+
+local ActiveGeoSynchronous = makeSatellite("ActiveGeoSynchronous", ActiveGeoSynchronousPath, Colors.green)
+local AmateurRadio = makeSatellite("AmateurRadio", AmateurRadioPath, Colors.green)
+local Eutelsat = makeSatellite("Eutelsat", EutelsatPath, Colors.green)
+local ExperimentalComm = makeSatellite("ExperimentalComm", ExperimentalCommPath, Colors.green)
+local GEOProtectedZonePlus = makeSatellite("GEOProtectedZonePlus", GEOProtectedZonePlusPath, Colors.green)
+local GEOProtectedZone = makeSatellite("GEOProtectedZone", GEOProtectedZonePath, Colors.green)
+local Globalstar = makeSatellite("Globalstar", GlobalstarPath, Colors.green)
+local HulianwangDigui = makeSatellite("HulianwangDigui", HulianwangDiguiPath, Colors.green)
+local Intelsat = makeSatellite("Intelsat", IntelsatPath, Colors.green)
+local IridiumNEXT = makeSatellite("IridiumNEXT", IridiumNEXTPath, Colors.green)
+local Kuiper = makeSatellite("Kuiper", KuiperPath, Colors.green)
+local OneWeb = makeSatellite("OneWeb", OneWebPath, Colors.green)
+local Orbcomm = makeSatellite("Orbcomm", OrbcommPath, Colors.green)
+local OtherComm = makeSatellite("OtherComm", OtherCommPath, Colors.green)
+local Qianfan = makeSatellite("Qianfan", QianfanPath, Colors.green)
+local SatNOGS = makeSatellite("SatNOGS", SatNOGSPath, Colors.green)
+local SES = makeSatellite("SES", SESPath, Colors.green)
+local Starlink = makeSatellite("Starlink", StarlinkPath, Colors.green)
+local Telesat = makeSatellite("Telesat", TelesatPath, Colors.green)
+
+
+-- Initialize
+asset.onInitialize(function()
+  openspace.addSceneGraphNode(ActiveGeoSynchronous)
+  openspace.addSceneGraphNode(AmateurRadio)
+  openspace.addSceneGraphNode(Eutelsat)
+  openspace.addSceneGraphNode(ExperimentalComm)
+  openspace.addSceneGraphNode(GEOProtectedZonePlus)
+  openspace.addSceneGraphNode(GEOProtectedZone)
+  openspace.addSceneGraphNode(Globalstar)
+  openspace.addSceneGraphNode(HulianwangDigui)
+  openspace.addSceneGraphNode(Intelsat)
+  openspace.addSceneGraphNode(IridiumNEXT)
+  openspace.addSceneGraphNode(Kuiper)
+  openspace.addSceneGraphNode(OneWeb)
+  openspace.addSceneGraphNode(Orbcomm)
+  openspace.addSceneGraphNode(OtherComm)
+  openspace.addSceneGraphNode(Qianfan)
+  openspace.addSceneGraphNode(SatNOGS)
+  openspace.addSceneGraphNode(SES)
+  openspace.addSceneGraphNode(Starlink)
+  openspace.addSceneGraphNode(Telesat)
+end)
+
+-- Deinitialize
+asset.onDeinitialize(function()
+  openspace.removeSceneGraphNode(ActiveGeoSynchronous)
+  openspace.removeSceneGraphNode(AmateurRadio)
+  openspace.removeSceneGraphNode(Eutelsat)
+  openspace.removeSceneGraphNode(ExperimentalComm)
+  openspace.removeSceneGraphNode(GEOProtectedZonePlus)
+  openspace.removeSceneGraphNode(GEOProtectedZone)
+  openspace.removeSceneGraphNode(Globalstar)
+  openspace.removeSceneGraphNode(HulianwangDigui)
+  openspace.removeSceneGraphNode(Intelsat)
+  openspace.removeSceneGraphNode(IridiumNEXT)
+  openspace.removeSceneGraphNode(Kuiper)
+  openspace.removeSceneGraphNode(OneWeb)
+  openspace.removeSceneGraphNode(Orbcomm)
+  openspace.removeSceneGraphNode(OtherComm)
+  openspace.removeSceneGraphNode(Qianfan)
+  openspace.removeSceneGraphNode(SatNOGS)
+  openspace.removeSceneGraphNode(SES)
+  openspace.removeSceneGraphNode(Starlink)
+  openspace.removeSceneGraphNode(Telesat)
+end)
+
+asset.export(ActiveGeoSynchronous)
+asset.export(AmateurRadio)
+asset.export(Eutelsat)
+asset.export(ExperimentalComm)
+asset.export(GEOProtectedZonePlus)
+asset.export(GEOProtectedZone)
+asset.export(Globalstar)
+asset.export(HulianwangDigui)
+asset.export(Intelsat)
+asset.export(IridiumNEXT)
+asset.export(Kuiper)
+asset.export(OneWeb)
+asset.export(Orbcomm)
+asset.export(OtherComm)
+asset.export(Qianfan)
+asset.export(SatNOGS)
+asset.export(SES)
+asset.export(Starlink)
+asset.export(Telesat)

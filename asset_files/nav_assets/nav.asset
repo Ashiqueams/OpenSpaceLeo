@@ -79,7 +79,7 @@ local function makeSatellite(name, path, color)
         Parent = transforms.EarthInertial.Identifier,
         Renderable = {
             Type = "RenderableOrbitalKepler",
-            Path = path,
+            Path = path .. name .. ".txt",
             Format = "TLE",
             Color = color,
             SegmentQuality = 3,
@@ -89,22 +89,22 @@ local function makeSatellite(name, path, color)
         },
         Tag = {"earth_satellites"},
         GUI = {
-            Name = name .. " (custom)",
-            Path = "/Solar System/Planets/Earth/Satellites",
+            Name = name,
+            Path = "/Solar System/Planets/Earth/Satellites/custom/nav",
             Focusable = false,
             Description = [[Satellites synchronized from CelesTrak.]]
         }
     }
 end
 
-local sat_Beidou = makeSatellite("BeidouSat", path_Beidou, Colors.ruby)
-local sat_Galileo = makeSatellite("GalileoSat", path_Galileo, Colors.cyan)
-local sat_GLONASS = makeSatellite("GLONASSOperationalSat", path_GLONASSOperational, Colors.amber)
-local sat_Gnss = makeSatellite("GnssSat", path_Gnss, Colors.white)
-local sat_Gps = makeSatellite("GpsOperationalSat", path_GpsOperational, Colors.neonGreen)
-local sat_NavyNav = makeSatellite("NavyNavigationSat", path_NavyNavigation, Colors.ice)
-local sat_RussianLeo = makeSatellite("RussianLeoNavigationSat", path_RussianLeoNavigation, Colors.orange)
-local sat_SBAS = makeSatellite("SBASSat", path_SBAS, Colors.magenta)
+local sat_Beidou = makeSatellite("Beidou", path_Beidou, Colors.ruby)
+local sat_Galileo = makeSatellite("Galileo", path_Galileo, Colors.cyan)
+local sat_GLONASS = makeSatellite("GLONASSOperational", path_GLONASSOperational, Colors.amber)
+local sat_Gnss = makeSatellite("Gnss", path_Gnss, Colors.white)
+local sat_Gps = makeSatellite("GpsOperational", path_GpsOperational, Colors.neonGreen)
+local sat_NavyNav = makeSatellite("NavyNavigation", path_NavyNavigation, Colors.ice)
+local sat_RussianLeo = makeSatellite("RussianLeoNavigation", path_RussianLeoNavigation, Colors.orange)
+local sat_SBAS = makeSatellite("SBAS", path_SBAS, Colors.magenta)
 
 asset.onInitialize(function()
     openspace.addSceneGraphNode(sat_Beidou)

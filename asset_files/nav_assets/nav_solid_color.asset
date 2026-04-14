@@ -1,0 +1,138 @@
+local transforms = asset.require("scene/solarsystem/planets/earth/transforms")
+local Colors = asset.require("custom/satellite_colors").Colors
+
+local path_Beidou = asset.resource({
+    Name = "Beidou",
+    Type = "UrlSynchronization",
+    Identifier = "Beidou",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=beidou&FORMAT=tle",
+    Filename = "Beidou.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local path_Galileo = asset.resource({
+    Name = "Galileo",
+    Type = "UrlSynchronization",
+    Identifier = "Galileo",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=galileo&FORMAT=tle",
+    Filename = "Galileo.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local path_GLONASSOperational = asset.resource({
+    Name = "GLONASSOperational",
+    Type = "UrlSynchronization",
+    Identifier = "GLONASSOperational",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=glo-ops&FORMAT=tle",
+    Filename = "GLONASSOperational.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local path_Gnss = asset.resource({
+    Name = "Gnss",
+    Type = "UrlSynchronization",
+    Identifier = "Gnss",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=gnss&FORMAT=tle",
+    Filename = "Gnss.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local path_GpsOperational = asset.resource({
+    Name = "GpsOperational",
+    Type = "UrlSynchronization",
+    Identifier = "GpsOperational",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=gps-ops&FORMAT=tle",
+    Filename = "GpsOperational.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local path_NavyNavigation = asset.resource({
+    Name = "NavyNavigation",
+    Type = "UrlSynchronization",
+    Identifier = "NavyNavigation",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=nnss&FORMAT=tle",
+    Filename = "NavyNavigation.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local path_RussianLeoNavigation = asset.resource({
+    Name = "RussianLeoNavigation",
+    Type = "UrlSynchronization",
+    Identifier = "RussianLeoNavigation",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=musson&FORMAT=tle",
+    Filename = "RussianLeoNavigation.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local path_SBAS = asset.resource({
+    Name = "SBAS",
+    Type = "UrlSynchronization",
+    Identifier = "SBAS",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=sbas&FORMAT=tle",
+    Filename = "SBAS.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local function makeSatellite(name, path, color)
+    return {
+        Identifier = name .. "_Custom",
+        Parent = transforms.EarthInertial.Identifier,
+        Renderable = {
+            Type = "RenderableOrbitalKepler",
+            Path = path .. name .. ".txt",
+            Format = "TLE",
+            Color = color,
+            SegmentQuality = 3,
+            TrailFade = 20,
+            PointSizeExponent = 5.0,
+            RenderBinMode = "PostDeferredTransparent",
+        },
+        Tag = {"earth_satellites"},
+        GUI = {
+            Name = name,
+            Path = "/Solar System/Planets/Earth/Satellites/custom/nav",
+            Focusable = false,
+            Description = [[Satellites synchronized from CelesTrak.]]
+        }
+    }
+end
+
+local sat_Beidou = makeSatellite("Beidou", path_Beidou, Colors.red)
+local sat_Galileo = makeSatellite("Galileo", path_Galileo, Colors.red)
+local sat_GLONASS = makeSatellite("GLONASSOperational", path_GLONASSOperational, Colors.red)
+local sat_Gnss = makeSatellite("Gnss", path_Gnss, Colors.red)
+local sat_Gps = makeSatellite("GpsOperational", path_GpsOperational, Colors.red)
+local sat_NavyNav = makeSatellite("NavyNavigation", path_NavyNavigation, Colors.red)
+local sat_RussianLeo = makeSatellite("RussianLeoNavigation", path_RussianLeoNavigation, Colors.red)
+local sat_SBAS = makeSatellite("SBAS", path_SBAS, Colors.red)
+
+asset.onInitialize(function()
+    openspace.addSceneGraphNode(sat_Beidou)
+    openspace.addSceneGraphNode(sat_Galileo)
+    openspace.addSceneGraphNode(sat_GLONASS)
+    openspace.addSceneGraphNode(sat_Gnss)
+    openspace.addSceneGraphNode(sat_Gps)
+    openspace.addSceneGraphNode(sat_NavyNav)
+    openspace.addSceneGraphNode(sat_RussianLeo)
+    openspace.addSceneGraphNode(sat_SBAS)
+end)
+
+asset.onDeinitialize(function()
+    openspace.removeSceneGraphNode(sat_Beidou)
+    openspace.removeSceneGraphNode(sat_Galileo)
+    openspace.removeSceneGraphNode(sat_GLONASS)
+    openspace.removeSceneGraphNode(sat_Gnss)
+    openspace.removeSceneGraphNode(sat_Gps)
+    openspace.removeSceneGraphNode(sat_NavyNav)
+    openspace.removeSceneGraphNode(sat_RussianLeo)
+    openspace.removeSceneGraphNode(sat_SBAS)
+end)
+
+asset.export(sat_Beidou)
+asset.export(sat_Galileo)
+asset.export(sat_GLONASS)
+asset.export(sat_Gnss)
+asset.export(sat_Gps)
+asset.export(sat_NavyNav)
+asset.export(sat_RussianLeo)
+asset.export(sat_SBAS)

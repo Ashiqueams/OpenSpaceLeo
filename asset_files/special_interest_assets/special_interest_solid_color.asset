@@ -1,0 +1,151 @@
+local transforms = asset.require("scene/solarsystem/planets/earth/transforms")
+local Colors = asset.require("custom/satellite_colors").Colors
+
+local path_100Brightest = asset.resource({
+    Name = "100Brightest",
+    Type = "UrlSynchronization",
+    Identifier = "100Brightest",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=visual&FORMAT=tle",
+    Filename = "100Brightest.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local path_activeSat = asset.resource({
+    Name = "activeSat",
+    Type = "UrlSynchronization",
+    Identifier = "activeSat",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=tle",
+    Filename = "activeSat.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local path_AnalystSat = asset.resource({
+    Name = "AnalystSat",
+    Type = "UrlSynchronization",
+    Identifier = "AnalystSat",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=analyst&FORMAT=tle",
+    Filename = "AnalystSat.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local path_ChineseASAT = asset.resource({
+    Name = "ChineseASAT",
+    Type = "UrlSynchronization",
+    Identifier = "ChineseASAT",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=fengyun-1c-debris&FORMAT=tle",
+    Filename = "ChineseASAT.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local path_COSMOS2251 = asset.resource({
+    Name = "COSMOS2251",
+    Type = "UrlSynchronization",
+    Identifier = "COSMOS2251",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=cosmos-2251-debris&FORMAT=tle",
+    Filename = "COSMOS2251.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local path_IRIDIUM33 = asset.resource({
+    Name = "IRIDIUM33",
+    Type = "UrlSynchronization",
+    Identifier = "IRIDIUM33",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=iridium-33-debris&FORMAT=tle",
+    Filename = "IRIDIUM33.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local path_last30DaysSat = asset.resource({
+    Name = "last30DaysSat",
+    Type = "UrlSynchronization",
+    Identifier = "last30DaysSat",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=last-30-days&FORMAT=tle",
+    Filename = "last30DaysSat.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local path_RussianASAT = asset.resource({
+    Name = "RussianASAT",
+    Type = "UrlSynchronization",
+    Identifier = "RussianASAT",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=cosmos-1408-debris&FORMAT=tle",
+    Filename = "RussianASAT.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local path_SpaceStations = asset.resource({
+    Name = "SpaceStations",
+    Type = "UrlSynchronization",
+    Identifier = "SpaceStations",
+    Url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=tle",
+    Filename = "SpaceStations.txt",
+    SecondsUntilResync = openspace.time.secondsPerDay()
+})
+
+local function makeSatellite(name, path, color)
+    return {
+        Identifier = name .. "_Custom",
+        Parent = transforms.EarthInertial.Identifier,
+        Renderable = {
+            Type = "RenderableOrbitalKepler",
+            Path = path .. name .. ".txt",
+            Format = "TLE",
+            Color = color,
+            SegmentQuality = 3,
+            TrailFade = 20,
+            PointSizeExponent = 5.0,
+            RenderBinMode = "PostDeferredTransparent",
+        },
+        Tag = {"earth_satellites"},
+        GUI = {
+            Name = name,
+            Path = "/Solar System/Planets/Earth/Satellites/custom/special_interest",
+            Focusable = false,
+            Description = [[Satellites synchronized from CelesTrak.]]
+        }
+    }
+end
+
+local sat_100Brightest = makeSatellite("100Brightest", path_100Brightest, Colors.orange)
+local sat_activeSat = makeSatellite("activeSat", path_activeSat, Colors.orange)
+local sat_AnalystSat = makeSatellite("AnalystSat", path_AnalystSat, Colors.orange)
+local sat_ChineseASAT = makeSatellite("ChineseASAT", path_ChineseASAT, Colors.orange)
+local sat_COSMOS2251 = makeSatellite("COSMOS2251", path_COSMOS2251, Colors.orange)
+local sat_IRIDIUM33 = makeSatellite("IRIDIUM33", path_IRIDIUM33, Colors.orange)
+local sat_last30Days = makeSatellite("last30DaysSat", path_last30DaysSat, Colors.orange)
+local sat_RussianASAT = makeSatellite("RussianASAT", path_RussianASAT, Colors.orange)
+local sat_SpaceStations = makeSatellite("SpaceStations", path_SpaceStations, Colors.orange)
+
+asset.onInitialize(function()
+    openspace.addSceneGraphNode(sat_100Brightest)
+    openspace.addSceneGraphNode(sat_activeSat)
+    openspace.addSceneGraphNode(sat_AnalystSat)
+    openspace.addSceneGraphNode(sat_ChineseASAT)
+    openspace.addSceneGraphNode(sat_COSMOS2251)
+    openspace.addSceneGraphNode(sat_IRIDIUM33)
+    openspace.addSceneGraphNode(sat_last30Days)
+    openspace.addSceneGraphNode(sat_RussianASAT)
+    openspace.addSceneGraphNode(sat_SpaceStations)
+end)
+
+asset.onDeinitialize(function()
+    openspace.removeSceneGraphNode(sat_100Brightest)
+    openspace.removeSceneGraphNode(sat_activeSat)
+    openspace.removeSceneGraphNode(sat_AnalystSat)
+    openspace.removeSceneGraphNode(sat_ChineseASAT)
+    openspace.removeSceneGraphNode(sat_COSMOS2251)
+    openspace.removeSceneGraphNode(sat_IRIDIUM33)
+    openspace.removeSceneGraphNode(sat_last30Days)
+    openspace.removeSceneGraphNode(sat_RussianASAT)
+    openspace.removeSceneGraphNode(sat_SpaceStations)
+end)
+
+asset.export(sat_100Brightest)
+asset.export(sat_activeSat)
+asset.export(sat_AnalystSat)
+asset.export(sat_ChineseASAT)
+asset.export(sat_COSMOS2251)
+asset.export(sat_IRIDIUM33)
+asset.export(sat_last30Days)
+asset.export(sat_RussianASAT)
+asset.export(sat_SpaceStations)
