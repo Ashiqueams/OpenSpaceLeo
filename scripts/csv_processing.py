@@ -49,9 +49,11 @@ def load_all_groups():
         group_dfs.append(df)
     return group_dfs
 
+def convert_to_csv_files(list, groups):
+    for i in range(len(list)):
+        list[i].to_csv(f'/Users/nickbaret/PycharmProjects/OpenSpaceLeo/outputs/{groups[i]}.csv')
 if __name__ == '__main__':
     #load the 5 groups
     df_list = load_all_groups()
-    print("all data loaded")
-
-    print("closing")
+    groups = ['comms', 'misc', 'nav', 'scientific', 'special_interest', 'weather_earth_resource']
+    convert_to_csv_files(df_list, groups)
