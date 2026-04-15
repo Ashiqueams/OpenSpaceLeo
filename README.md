@@ -34,3 +34,7 @@ We will be using data from https://celestrak.org/NORAD/elements/. Specifically, 
 - https://docs.openspaceproject.com/latest/contribute/development/structure/index.html
 - https://docs.openspaceproject.com/latest/reference/asset-components/Renderable/RenderableOrbitalKepler.html
 - https://celestrak.org/NORAD/elements/
+- https://www.youtube.com/watch?v=NyS4l8RGFjk
+- https://www.geeksforgeeks.org
+- https://docs.python.org
+- https://pandas.pydata.org/docs
