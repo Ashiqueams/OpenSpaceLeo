@@ -107,12 +107,12 @@ local function makeSatellite(name, path, color)
 end
 
 local sat_100Brightest = makeSatellite("100Brightest", path_100Brightest, Colors.ice)
-local sat_activeSat = makeSatellite("active", path_activeSat, Colors.neonGreen)
-local sat_AnalystSat = makeSatellite("Analyst", path_AnalystSat, Colors.amber)
+local sat_activeSat = makeSatellite("activeSat", path_activeSat, Colors.neonGreen)
+local sat_AnalystSat = makeSatellite("AnalystSat", path_AnalystSat, Colors.amber)
 local sat_ChineseASAT = makeSatellite("ChineseASAT", path_ChineseASAT, Colors.ruby)
 local sat_COSMOS2251 = makeSatellite("COSMOS2251", path_COSMOS2251, Colors.orange)
 local sat_IRIDIUM33 = makeSatellite("IRIDIUM33", path_IRIDIUM33, Colors.orange)
-local sat_last30Days = makeSatellite("last30Days", path_last30DaysSat, Colors.white)
+local sat_last30Days = makeSatellite("last30DaysSat", path_last30DaysSat, Colors.white)
 local sat_RussianASAT = makeSatellite("RussianASAT", path_RussianASAT, Colors.ruby)
 local sat_SpaceStations = makeSatellite("SpaceStations", path_SpaceStations, Colors.cyan)
 
