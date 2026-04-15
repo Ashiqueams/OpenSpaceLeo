@@ -11,7 +11,7 @@ https://drive.google.com/file/d/156wt-xeRpMG5hA0rCjXyyCYJdzkyhijd
 
 ## Data
 
-We will be using data from https://celestrak.org/NORAD/elements/. Specifically, we will be using two-line element datasets (TLE), a data encoding of orbital elements around the earth for a given point in time. All TLE data in the data folder was gathered on March 2nd, 2026 at 3:50 MST. In our asset files, the TLE data from Clestrak is updated every 24 hours using URL synchronization.
+We will be using data from https://celestrak.org/NORAD/elements/. Specifically, we will be using two-line element datasets (TLE), a data encoding of orbital elements around the earth for a given point in time. All TLE data in the data folder was gathered on March 2nd, 2026 at 3:50 MST. In our asset files, the TLE data from Celestrak is updated every 24 hours using URL synchronization.
 
 
 ## Install + Setup
